@@ -876,6 +876,13 @@ img {
   margin: 0;
 }
 
+.workspace-selector--single {
+  grid-template-columns: 1fr;
+  max-width: 500px;
+  margin: 0 auto;
+  width: 100%;
+}
+
 /* Samples Page Styles */
 .samples-page-wrapper {
   min-height: 100dvh;
@@ -5207,4 +5214,31 @@ html[data-theme="light"] .font-source-switch__btn.is-active {
   .font-export-card {
     padding: 1.5rem;
   }
+}
+
+/* Page navigation styles for preview section */
+.page-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  background: var(--bg-muted);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  margin-bottom: 1rem;
+  animation: fade-in 0.25s ease-out;
+}
+
+.page-navigation__label {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.export-row__buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 100%;
 }

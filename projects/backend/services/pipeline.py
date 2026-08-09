@@ -65,17 +65,17 @@ def render_page(
     glyph_roots: list[str],
     output_path: Path,
     background_path: Path | None = None,
-) -> Path:
+) -> int:
     cfg = api_server.build_render_config(options)
     if background_path is not None:
         cfg["background_path"] = str(background_path)
-    renderer.render(
+    page_count = renderer.render(
         text=text,
         output_path=str(output_path),
         glyphs_dir=glyph_roots,
         cfg=cfg,
     )
-    return output_path
+    return page_count
 
 
 def generate_font_file(

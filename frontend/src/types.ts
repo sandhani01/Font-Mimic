@@ -156,6 +156,7 @@ export type RenderJobResponse = {
   created_at: string;
   updated_at?: string | null;
   error_message?: string | null;
+  page_count: number;
 };
 
 export type NumericOptionKey = Exclude<

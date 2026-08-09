@@ -241,12 +241,23 @@ def remove_path(path_ref: str | None) -> None:
         return
 
     target = Path(path_ref)
-    if not target.exists():
-        return
-    if target.is_dir():
-        shutil.rmtree(target, ignore_errors=True)
-    else:
-        target.unlink(missing_ok=True)
+    if target.exists():
+        if target.is_dir():
+            shutil.rmtree(target, ignore_errors=True)
+            return
+        else:
+            target.unlink(missing_ok=True)
+
+    if target.suffix.lower() == ".png":
+        # Delete PDF companion
+        pdf_path = target.with_suffix(".pdf")
+        pdf_path.unlink(missing_ok=True)
+
+        # Delete page PNGs (e.g. render_id_1.png, render_id_2.png, ...)
+        parent = target.parent
+        base_name = target.stem
+        for p in parent.glob(f"{base_name}_*.png"):
+            p.unlink(missing_ok=True)
 
 
 def dataset_to_dict(item: DatasetRecord) -> dict[str, Any]:

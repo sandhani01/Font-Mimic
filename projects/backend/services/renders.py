@@ -140,13 +140,14 @@ def create_render_job(
         background = get_selected_background(user.id, workspace_session_id)
         background_path = Path(background.source_image_path)
 
-        render_page(
+        page_count = render_page(
             text=job.text_content,
             options=json.loads(job.options_json or "{}"),
             glyph_roots=glyph_roots,
             output_path=Path(job.output_path),
             background_path=background_path,
         )
+        job.page_count = page_count
         job.status = "completed"
         job.error_message = None
     except Exception as exc:  # pragma: no cover - runtime rendering failures
@@ -193,6 +194,8 @@ def download_render_response(
     user_id: str,
     workspace_session_id: str,
     render_id: str,
+    page: int = 1,
+    fmt: str = "png",
 ):
     job = get_render_job(user_id, workspace_session_id, render_id)
     if job is None:
@@ -211,15 +214,29 @@ def download_render_response(
             detail="This render is still processing.",
         )
 
-    output_file = Path(job.output_path)
-    if not output_file.exists():
+    output_path = Path(job.output_path)
+    if fmt == "pdf":
+        target_file = output_path.with_suffix(".pdf")
+        media_type = "application/pdf"
+        filename = f"{render_id}.pdf"
+    else:
+        # PNG format
+        page_file = output_path.parent / f"{output_path.stem}_{page}{output_path.suffix}"
+        if page_file.exists():
+            target_file = page_file
+        else:
+            target_file = output_path
+        media_type = "image/png"
+        filename = f"{render_id}_{page}.png"
+
+    if not target_file.exists():
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
             detail="Rendered file no longer exists in the current workspace.",
         )
 
     return FileResponse(
-        output_file,
-        media_type="image/png",
-        filename=f"{render_id}.png",
+        target_file,
+        media_type=media_type,
+        filename=filename,
     )

@@ -50,3 +50,4 @@ class RenderJobRecord:
     created_at: str
     updated_at: str | None = None
     error_message: str | None = None
+    page_count: int = 1

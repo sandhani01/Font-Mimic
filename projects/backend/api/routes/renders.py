@@ -44,10 +44,18 @@ def create_render(
 @router.get("/{render_id}/file")
 def download_render(
     render_id: str,
+    page: int = 1,
+    format: str = "png",
     current_user: User = Depends(get_current_user),
     workspace_session_id: str = Depends(get_workspace_session_id),
 ):
-    return download_render_response(current_user.id, workspace_session_id, render_id)
+    return download_render_response(
+        current_user.id,
+        workspace_session_id,
+        render_id,
+        page=page,
+        fmt=format,
+    )
 
 
 @router.delete("/{render_id}", response_model=DeleteResponse)

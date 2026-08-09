@@ -12,7 +12,7 @@ export function AssignmentModePicker({
   onOpenDemo,
   initialTemplatesView = false,
 }: Props) {
-  const [workspace, setWorkspace] = useState<"font" | "notes" | null>(null);
+  const [workspace, setWorkspace] = useState<"font" | "notes" | null>("notes");
   const [showTemplates, setShowTemplates] = useState(initialTemplatesView);
 
   // If templates view was initially requested, jump to notes workspace
@@ -33,15 +33,11 @@ export function AssignmentModePicker({
     >
       <div className="mode-picker__inner">
         <header className="mode-picker__header">
-          {(showTemplates || workspace) && (
+          {showTemplates && (
             <button
               className="mode-picker__back"
               onClick={() => {
-                if (showTemplates) {
-                  setShowTemplates(false);
-                } else {
-                  setWorkspace(null);
-                }
+                setShowTemplates(false);
               }}
               aria-label="Back"
             >
@@ -86,7 +82,8 @@ export function AssignmentModePicker({
                 </div>
               </aside>
 
-              <div className="workspace-selector">
+              <div className="workspace-selector workspace-selector--single">
+                {/*
                 <button
                   className="workspace-card workspace-card--font"
                   onClick={() => setWorkspace("font")}
@@ -117,6 +114,7 @@ export function AssignmentModePicker({
                     </div>
                   </div>
                 </button>
+                */}
 
                 <button
                   className="workspace-card workspace-card--notes"

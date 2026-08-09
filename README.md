@@ -81,6 +81,21 @@ pip install -r projects/requirements-production.txt
 
 ## Run Locally
 
+### Offline Single-Click Launcher (Recommended for Local Use)
+
+You can launch the entire app offline using a single command or double-clicking the batch file. This automatically validates Python dependencies, compiles the React frontend if needed, launches a local server, and opens it in your web browser.
+
+**On Windows:**
+- Double-click `run_offline.bat` in the root folder.
+
+**On macOS / Linux / Windows Terminal:**
+- Run the following in the project root folder:
+  ```bash
+  python run_offline.py
+  ```
+
+This starts the application locally on `http://127.0.0.1:8000` with local file storage and mock authentication (disabled auth) so it works completely offline.
+
 ### Local MVP path
 
 This is the older local backend flow. It is still useful for legacy pipeline testing, but the current React frontend is now wired to `projects/backend/`.

@@ -55,11 +55,23 @@ async function fetchWithTimeout(
 }
 
 
+function getApiBase(): string {
+  let apiBase = ((import.meta as any).env?.VITE_API_BASE || "").replace(/\/$/, "");
+  if (typeof window !== "undefined" && window.location.origin) {
+    const isLocalApiBase = apiBase.includes("localhost") || apiBase.includes("127.0.0.1");
+    const isDev = !!(import.meta as any).env?.DEV;
+    if (!isDev && isLocalApiBase) {
+      apiBase = "";
+    }
+  }
+  return apiBase;
+}
+
 export async function apiFetch<T>(
   path: string,
   options: RequestOptions = {}
 ): Promise<T> {
-  const apiBase = ((import.meta as any).env?.VITE_API_BASE || "").replace(/\/$/, "");
+  const apiBase = getApiBase();
   const url = `${apiBase}${path}`;
 
   const response = await fetchWithTimeout(url, options);
@@ -93,7 +105,7 @@ export async function apiBlobFetch(
   path: string,
   options: RequestOptions = {}
 ): Promise<Blob> {
-  const apiBase = ((import.meta as any).env?.VITE_API_BASE || "").replace(/\/$/, "");
+  const apiBase = getApiBase();
   const url = `${apiBase}${path}`;
 
   const response = await fetchWithTimeout(url, options);

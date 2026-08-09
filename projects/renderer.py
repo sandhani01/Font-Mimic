@@ -693,7 +693,13 @@ def render_char(page, char, glyph, cfg, x, baseline):
 
 def render_text(text, library, cfg):
     sampler = GlyphSampler(library)
-    page = load_background(cfg)
+    pages = []
+    
+    def create_new_page():
+        return load_background(cfg)
+
+    page = create_new_page()
+    pages.append(page)
 
     margin_left = cfg["margin_left"]
     usable_width = cfg["page_width"] - margin_left - cfg["margin_right"]
@@ -706,7 +712,9 @@ def render_text(text, library, cfg):
             baseline += cfg["line_height"]
 
         if baseline > max_baseline:
-            break
+            page = create_new_page()
+            pages.append(page)
+            baseline = cfg["margin_top"]
 
         x = margin_left + random.uniform(
             -cfg.get("line_start_jitter", 0.0),
@@ -737,7 +745,9 @@ def render_text(text, library, cfg):
                 baseline += cfg["line_height"]
 
                 if baseline > max_baseline:
-                    return page
+                    page = create_new_page()
+                    pages.append(page)
+                    baseline = cfg["margin_top"]
 
                 x = margin_left
                 line_drift = 0.0
@@ -753,7 +763,7 @@ def render_text(text, library, cfg):
                     baseline + line_drift
                 )
 
-    return page
+    return pages
 
 
 def post_process(page):
@@ -771,15 +781,35 @@ def render(text, output_path="page.png", glyphs_dir="glyphs", cfg=None):
 
     library = load_glyph_library(glyphs_dir)
 
-    page = render_text(text, library, cfg)
+    pages = render_text(text, library, cfg)
+    if not pages:
+        pages = [load_background(cfg)]
 
-    page = post_process(page)
+    processed_pages = [post_process(p) for p in pages]
 
-    page.save(output_path)
+    output_path = Path(output_path)
+    base_name = output_path.stem
+    ext = output_path.suffix
+    parent = output_path.parent
 
-    print("Saved:", output_path)
+    # Save individual page images
+    for i, p in enumerate(processed_pages):
+        page_num = i + 1
+        page_path = parent / f"{base_name}_{page_num}{ext}"
+        p.save(page_path)
+        print("Saved page:", page_path)
 
-    return output_path
+    # For backward compatibility, save page 1 to the original output_path too
+    processed_pages[0].save(output_path)
+    print("Saved primary:", output_path)
+
+    # Save PDF
+    pdf_path = output_path.with_suffix(".pdf")
+    rgb_pages = [p.convert("RGB") for p in processed_pages]
+    rgb_pages[0].save(pdf_path, save_all=True, append_images=rgb_pages[1:])
+    print("Saved PDF:", pdf_path)
+
+    return len(pages)
 
 
 if __name__ == "__main__":

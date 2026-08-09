@@ -110,6 +110,7 @@ class RenderJobResponse(BaseModel):
     created_at: str
     updated_at: str | None = None
     error_message: str | None = None
+    page_count: int = 1
 
 
 class RenderListResponse(BaseModel):

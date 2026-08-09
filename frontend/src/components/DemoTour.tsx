@@ -279,37 +279,7 @@ export function DemoTour({ theme, variant = "standard", onToggleTheme, onBack }:
 
       <main id="demo-tour" className="demo-tour" aria-labelledby="demo-tour-title">
 
-        {/* ── Hero ── */}
-        <header className="dtour-hero">
-          <div className="dtour-hero__glow" aria-hidden />
-          <span className="dtour-hero__eyebrow">
-            {isFont ? "Vector Workspace" : "Getting Started"}
-          </span>
-          <h1 id="demo-tour-title" className="dtour-hero__title">
-            {isFont ? "Build Your Font" : "How It Works"}
-          </h1>
-          <p className="dtour-hero__lede">
-            {isFont 
-              ? "Four steps to convert your handwriting into a professional-grade TrueType font."
-              : "Six simple steps to turn your handwriting into digital notes." 
-            }
-            Scroll down to explore the {variant} process.
-          </p>
-          <div className="dtour-hero__cta">
-            <button
-              type="button"
-              className="btn btn--primary"
-              onClick={() => {
-                stageRefs.current[0]?.scrollIntoView({ behavior: "smooth", block: "start" });
-              }}
-            >
-              Start walkthrough
-            </button>
-            <button type="button" className="btn btn--ghost" onClick={() => onBack()}>
-              Skip, I know this
-            </button>
-          </div>
-        </header>
+
 
         {/* ── Timeline ── */}
         <div className="dtour-timeline" aria-label="Demo steps timeline">

@@ -9,8 +9,14 @@ type Props = {
   selectedRender: RenderJobResponse | null;
   renderHistory: RenderJobResponse[];
   busyRenderId: string | null;
+  currentPage: number;
+  onPageChange: (page: number) => void;
   onPreviewRender: (renderId: string) => void;
-  onDownloadRender: (renderId: string) => void;
+  onDownloadRender: (
+    renderId: string,
+    format?: "png" | "pdf",
+    page?: number
+  ) => void;
   onDeleteRender: (renderId: string) => void;
 };
 
@@ -40,6 +46,8 @@ export function PreviewSection({
   selectedRender,
   renderHistory,
   busyRenderId,
+  currentPage,
+  onPageChange,
   onPreviewRender,
   onDownloadRender,
   onDeleteRender,
@@ -61,6 +69,30 @@ export function PreviewSection({
               <span className="preview-toolbar__meta">
                 {previewStatusLabel}
               </span>
+            </div>
+          ) : null}
+
+          {selectedRender && selectedRender.status === "completed" && selectedRender.page_count > 1 ? (
+            <div className="page-navigation">
+              <button
+                type="button"
+                className="btn btn--secondary btn--mini"
+                disabled={currentPage <= 1 || isPreviewLoading}
+                onClick={() => onPageChange(currentPage - 1)}
+              >
+                Previous
+              </button>
+              <span className="page-navigation__label">
+                Page {currentPage} of {selectedRender.page_count}
+              </span>
+              <button
+                type="button"
+                className="btn btn--secondary btn--mini"
+                disabled={currentPage >= selectedRender.page_count || isPreviewLoading}
+                onClick={() => onPageChange(currentPage + 1)}
+              >
+                Next
+              </button>
             </div>
           ) : null}
 
@@ -115,17 +147,28 @@ export function PreviewSection({
                 05
               </span>
               <div className="export-row__content">
-                <p className="export-row__title">Download current PNG</p>
+                <p className="export-row__title">Download Output</p>
                 <p className="export-row__text">
-                  Reuse the same output without rendering again.
+                  Save your handwritten notes to your device.
                 </p>
-                <button
-                  type="button"
-                  className="btn btn--primary btn--block"
-                  onClick={() => onDownloadRender(selectedRender.id)}
-                >
-                  Download PNG
-                </button>
+                <div className="export-row__buttons">
+                  <button
+                    type="button"
+                    className="btn btn--primary btn--block"
+                    onClick={() => onDownloadRender(selectedRender.id, "png", currentPage)}
+                  >
+                    Download Page {currentPage} (PNG)
+                  </button>
+                  {selectedRender.page_count > 1 && (
+                    <button
+                      type="button"
+                      className="btn btn--secondary btn--block"
+                      onClick={() => onDownloadRender(selectedRender.id, "pdf")}
+                    >
+                      Download Full Document (PDF)
+                    </button>
+                  )}
+                </div>
               </div>
             </div>
           ) : null}
@@ -187,7 +230,12 @@ export function PreviewSection({
                           type="button"
                           className="btn btn--ghost btn--mini"
                           disabled={isBusy || job.status !== "completed"}
-                          onClick={() => onDownloadRender(job.id)}
+                          onClick={() =>
+                            onDownloadRender(
+                              job.id,
+                              job.page_count > 1 ? "pdf" : "png"
+                            )
+                          }
                         >
                           Download
                         </button>

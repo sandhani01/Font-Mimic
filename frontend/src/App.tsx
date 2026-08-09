@@ -100,15 +100,26 @@ export default function App() {
   const [backgroundCustomCount, setBackgroundCustomCount] = useState(0);
   const [renderHistory, setRenderHistory] = useState<RenderJobResponse[]>([]);
   const [selectedRenderId, setSelectedRenderId] = useState<string | null>(null);
+  const [currentPage, setCurrentPage] = useState(1);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [previewError, setPreviewError] = useState<string | null>(null);
   const [isPreviewLoading, setIsPreviewLoading] = useState(false);
+
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [selectedRenderId]);
   const [text, setText] = useState(() => {
     const mode = readStoredAssignmentMode();
     return mode === "coding" ? DEFAULT_TEXT_CODING : DEFAULT_TEXT_SIMPLE;
   });
-  const [isDemoOpen, setIsDemoOpen] = useState(false);
-  const [demoVariant, setDemoVariant] = useState<"standard" | "font">("standard");
+  const [isDemoOpen, setIsDemoOpen] = useState(() => {
+    const params = new URLSearchParams(window.location.search);
+    return params.has('demo');
+  });
+  const [demoVariant, setDemoVariant] = useState<"standard" | "font">(() => {
+    const params = new URLSearchParams(window.location.search);
+    return params.get('demo') === 'font' ? 'font' : 'standard';
+  });
   const [initialTemplatesView, setInitialTemplatesView] = useState(false);
   const [isUploading, setIsUploading] = useState(false);
   const [isRendering, setIsRendering] = useState(false);
@@ -326,7 +337,7 @@ export default function App() {
 
 
   const fetchRenderPreview = useCallback(
-    async (renderId: string, tokenOverride?: string) => {
+    async (renderId: string, pageNum: number, tokenOverride?: string) => {
       const token = tokenOverride ?? authToken;
       if (!token || !workspaceSessionId) {
         return;
@@ -335,7 +346,7 @@ export default function App() {
       setIsPreviewLoading(true);
       setPreviewError(null);
       try {
-        const blob = await apiClient.blob(`/api/v1/renders/${renderId}/file`, {
+        const blob = await apiClient.blob(`/api/v1/renders/${renderId}/file?page=${pageNum}`, {
           authToken: token,
           workspaceSessionId,
         });
@@ -422,7 +433,7 @@ export default function App() {
       return;
     }
 
-    void fetchRenderPreview(selectedRender.id);
+    void fetchRenderPreview(selectedRender.id, currentPage);
   }, [
     authToken,
     clearPreview,
@@ -431,6 +442,7 @@ export default function App() {
     selectedRender?.status,
     selectedRender?.updated_at,
     workspaceSessionId,
+    currentPage,
   ]);
 
   const hasPendingJobs = useMemo(
@@ -645,17 +657,31 @@ export default function App() {
     setPreviewError(null);
   };
 
-  const handleDownloadRender = async (renderId: string) => {
+  const handleDownloadRender = async (
+    renderId: string,
+    format: "png" | "pdf" = "png",
+    page: number = 1
+  ) => {
     setBusyRenderId(renderId);
     try {
-      const blob = await apiClient.blob(`/api/v1/renders/${renderId}/file`, {
-        authToken,
-        workspaceSessionId,
-      });
-      downloadBlob(blob, `handwritten-render-${renderId}.png`);
+      const blob = await apiClient.blob(
+        `/api/v1/renders/${renderId}/file?format=${format}&page=${page}`,
+        {
+          authToken,
+          workspaceSessionId,
+        }
+      );
+      const filename =
+        format === "pdf"
+          ? `handwritten-document-${renderId}.pdf`
+          : `handwritten-page-${renderId}-${page}.png`;
+      downloadBlob(blob, filename);
     } catch (error) {
       setPreviewError(
-        getErrorMessage(error, "The PNG could not be downloaded.")
+        getErrorMessage(
+          error,
+          `The ${format.toUpperCase()} could not be downloaded.`
+        )
       );
     } finally {
       setBusyRenderId(null);
@@ -966,9 +992,8 @@ export default function App() {
         onToggleTheme={toggleTheme}
         onSelectMode={selectNoteMode}
         onOpenDemo={(variant: "standard" | "font" | undefined) => {
-          setInitialTemplatesView(false);
-          setDemoVariant(variant ?? "standard");
-          setIsDemoOpen(true);
+          const targetVariant = variant ?? "standard";
+          window.open(`/?demo=${targetVariant}`, "_blank");
         }}
         initialTemplatesView={initialTemplatesView}
       />
@@ -1099,8 +1124,12 @@ export default function App() {
           selectedRender={selectedRender}
           renderHistory={renderHistory}
           busyRenderId={busyRenderId}
+          currentPage={currentPage}
+          onPageChange={setCurrentPage}
           onPreviewRender={handlePreviewRender}
-          onDownloadRender={(renderId) => void handleDownloadRender(renderId)}
+          onDownloadRender={(renderId, format, page) =>
+            void handleDownloadRender(renderId, format, page)
+          }
           onDeleteRender={(renderId) => void handleDeleteRender(renderId)}
         />
       </main>
