@@ -116,10 +116,10 @@ export default function App() {
     const params = new URLSearchParams(window.location.search);
     return params.has('demo');
   });
-  const [demoVariant, setDemoVariant] = useState<"standard" | "font">(() => {
+  const demoVariant: "standard" | "font" = useMemo(() => {
     const params = new URLSearchParams(window.location.search);
     return params.get('demo') === 'font' ? 'font' : 'standard';
-  });
+  }, []);
   const [initialTemplatesView, setInitialTemplatesView] = useState(false);
   const [isUploading, setIsUploading] = useState(false);
   const [isRendering, setIsRendering] = useState(false);
