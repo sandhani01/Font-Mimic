@@ -12,6 +12,16 @@ def _env_flag(name: str, default: bool) -> bool:
     return raw.strip().lower() in {"1", "true", "yes", "on"}
 
 
+def _parse_cors_origins(raw: str) -> list[str]:
+    origins: list[str] = []
+    for item in raw.split(","):
+        cleaned = item.strip().strip('"').strip("'")
+        if not cleaned:
+            continue
+        origins.append("*" if cleaned == "*" else cleaned.rstrip("/"))
+    return origins
+
+
 class Settings:
     def __init__(self) -> None:
         self.project_dir = Path(__file__).resolve().parents[1]
@@ -182,14 +192,15 @@ class Settings:
                 )
             if not self.auth_jwt_audience:
                 self.auth_jwt_audience = "authenticated"
-        self.cors_origins = [
-            origin.strip()
-            for origin in os.environ.get(
+        self.cors_origins = _parse_cors_origins(
+            os.environ.get(
                 "HANDWRITING_CORS_ORIGINS",
                 "http://localhost:5173,http://127.0.0.1:5173",
-            ).split(",")
-            if origin.strip()
-        ]
+            )
+        )
+        self.cors_origin_regex = (
+            os.environ.get("HANDWRITING_CORS_ORIGIN_REGEX", "").strip() or None
+        )
 
     @property
     def uses_sqlite(self) -> bool:
