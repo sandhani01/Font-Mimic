@@ -2,7 +2,7 @@ import { useCallback, useSyncExternalStore } from "react";
 
 export type Theme = "dark" | "light";
 
-const STORAGE_KEY = "handwriting-notes-theme";
+const STORAGE_KEY = "font-mimic-theme";
 
 function getSnapshot(): Theme {
   if (typeof document === "undefined") {

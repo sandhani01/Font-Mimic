@@ -9,20 +9,20 @@ Use this checklist when you are ready to go live.
 If you want a different cost/performance profile, update the `plan` fields:
 
 - Low-cost:
-  - `handwritten-api`: `starter`
-  - `handwritten-worker`: `starter`
-  - `handwritten-frontend`: `free` (or `starter` if needed)
-  - `handwritten-redis`: `free`
+  - `font-mimic-api`: `starter`
+  - `font-mimic-worker`: `starter`
+  - `font-mimic-frontend`: `free` (or `starter` if needed)
+  - `font-mimic-redis`: `free`
 - Starter (recommended):
-  - `handwritten-api`: `starter`
-  - `handwritten-worker`: `starter`
-  - `handwritten-frontend`: `starter`
-  - `handwritten-redis`: `free`
+  - `font-mimic-api`: `starter`
+  - `font-mimic-worker`: `starter`
+  - `font-mimic-frontend`: `starter`
+  - `font-mimic-redis`: `free`
 - Pro:
-  - `handwritten-api`: `pro`
-  - `handwritten-worker`: `pro`
-  - `handwritten-frontend`: `pro`
-  - `handwritten-redis`: upgrade to paid Redis plan
+  - `font-mimic-api`: `pro`
+  - `font-mimic-worker`: `pro`
+  - `font-mimic-frontend`: `pro`
+  - `font-mimic-redis`: upgrade to paid Redis plan
 
 ## 2) Fill backend env values
 

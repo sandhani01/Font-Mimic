@@ -1,10 +1,10 @@
 import type { AuthProviderMode, StoredAuthSession, UserProfile } from "./types";
 
-const TOKEN_KEY = "handwritten-auth-token";
-const REFRESH_TOKEN_KEY = "handwritten-auth-refresh-token";
-const USER_KEY = "handwritten-auth-user";
-const PROVIDER_KEY = "handwritten-auth-provider";
-const WORKSPACE_SESSION_KEY = "handwritten-workspace-session";
+const TOKEN_KEY = "font-mimic-auth-token";
+const REFRESH_TOKEN_KEY = "font-mimic-auth-refresh-token";
+const USER_KEY = "font-mimic-auth-user";
+const PROVIDER_KEY = "font-mimic-auth-provider";
+const WORKSPACE_SESSION_KEY = "font-mimic-workspace-session";
 
 export function readStoredAuthToken(): string | null {
   return window.localStorage.getItem(TOKEN_KEY);

@@ -1,5 +1,5 @@
 """
-font_gen.py — Handwritten Font Generator
+font_gen.py — font-Mimic Font Generator
 =========================================
 Converts extracted glyph PNGs into an installable TrueType (.ttf) font file.
 
@@ -501,7 +501,7 @@ def build_font(
         "familyName": family_name,
         "styleName": "Regular",
         "psName": family_name.replace(" ", ""),
-        "manufacturer": "Handwritten Notes Generator",
+        "manufacturer": "font-Mimic",
         "designer": "User",
         "description": f"Handwritten font generated from scanned handwriting samples.",
         "vendorURL": "",
@@ -646,7 +646,7 @@ def main():
         safe_name = args.name.replace(" ", "_")
         output_path = str(PROJECT_DIR / f"{safe_name}.ttf")
 
-    print(f"=== Handwritten Font Generator ===")
+    print(f"=== font-Mimic Font Generator ===")
     print(f"   Name: {args.name}")
     print(f"   Sources: {args.glyphs_dir}")
     print(f"   Output: {output_path}")

@@ -1,6 +1,6 @@
 # Backend
 
-FastAPI backend for the Handwritten Notes Generator.
+FastAPI backend for font-Mimic.
 
 ## Current architecture
 

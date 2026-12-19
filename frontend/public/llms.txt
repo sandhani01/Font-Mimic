@@ -1,4 +1,4 @@
-# Handwritten Notes Generator
+# font-Mimic
 
 An advanced AI-powered web application that transforms digital text and source code into realistic, natural-looking handwriting.
 
@@ -15,6 +15,6 @@ An advanced AI-powered web application that transforms digital text and source c
 - **Styling**: Vanilla CSS with a focus on premium aesthetics and dark mode.
 
 ## Links
-- [Dashboard](https://handwritten-notes.app/)
-- [Font Generator](https://handwritten-notes.app/font-generator)
-- [How it Works](https://handwritten-notes.app/how-to)
+- [Dashboard](https://font-mimic.app/)
+- [Font Generator](https://font-mimic.app/font-generator)
+- [How it Works](https://font-mimic.app/how-to)

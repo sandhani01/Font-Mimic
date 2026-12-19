@@ -1,6 +1,6 @@
 # Frontend
 
-React + TypeScript + Vite frontend for the Handwritten Notes Generator.
+React + TypeScript + Vite frontend for font-Mimic.
 
 ## What it does
 

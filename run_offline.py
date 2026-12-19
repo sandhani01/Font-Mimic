@@ -12,7 +12,7 @@ ROOT_DIR = Path(__file__).resolve().parent
 
 def print_header():
     print("=" * 60)
-    print("      HANDWRITTEN NOTES GENERATOR - OFFLINE LAUNCHER")
+    print("              font-Mimic - OFFLINE LAUNCHER")
     print("=" * 60)
 
 def check_python_dependencies():

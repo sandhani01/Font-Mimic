@@ -1,7 +1,7 @@
 @echo off
-title Handwritten Notes Generator Launcher
-echo Starting Handwritten Notes Generator...
-cd /d "e:\Handwritten Notes Generator"
+title font-Mimic Launcher
+echo Starting font-Mimic...
+cd /d "%~dp0"
 python run_offline.py
 if %ERRORLEVEL% neq 0 (
     echo.

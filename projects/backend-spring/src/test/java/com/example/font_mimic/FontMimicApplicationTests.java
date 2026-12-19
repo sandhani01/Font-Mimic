@@ -1,10 +1,10 @@
-package com.example.notes_font_generator;
+package com.example.font_mimic;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
-class NotesFontGeneratorApplicationTests {
+class FontMimicApplicationTests {
 
 	@Test
 	void contextLoads() {

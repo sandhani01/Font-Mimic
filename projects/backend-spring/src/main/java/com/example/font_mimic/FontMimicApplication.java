@@ -1,13 +1,13 @@
-package com.example.notes_font_generator;
+package com.example.font_mimic;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class NotesFontGeneratorApplication {
+public class FontMimicApplication {
 
 	public static void main(String[] args) {
-		SpringApplication.run(NotesFontGeneratorApplication.class, args);
+		SpringApplication.run(FontMimicApplication.class, args);
 	}
 
 }

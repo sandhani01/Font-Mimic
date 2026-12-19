@@ -1,4 +1,4 @@
-# Notes-Font-Generator
+# font-Mimic
 
 Generate realistic handwritten pages from your own handwriting datasets.
 
@@ -26,7 +26,7 @@ There are now two backend tracks inside `projects/`:
 ## Project Structure
 
 ```text
-Notes-Font-Generator/
+font-Mimic/
   frontend/                  # React UI (Vite)
   projects/
     api_server.py            # Python HTTP API

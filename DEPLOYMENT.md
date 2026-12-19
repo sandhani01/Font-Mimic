@@ -44,10 +44,10 @@ Frontend:
 1. Push repo to GitHub.
 2. In Render, create Blueprint deployment from this repo.
 3. Render will create:
-   - `handwritten-api`
-   - `handwritten-worker`
-   - `handwritten-redis`
-   - `handwritten-frontend`
+   - `font-mimic-api`
+   - `font-mimic-worker`
+   - `font-mimic-redis`
+   - `font-mimic-frontend`
 4. Fill all `sync: false` env values in Render dashboard.
 5. Set frontend URL into backend CORS env:
    - `HANDWRITING_CORS_ORIGINS=https://<your-frontend-domain>`

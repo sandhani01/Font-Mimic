@@ -18,7 +18,7 @@ result_backend = (
 )
 
 celery_app = Celery(
-    "handwritten_notes",
+    "font_mimic",
     broker=broker_url,
     backend=result_backend,
     include=["backend.worker_tasks"],

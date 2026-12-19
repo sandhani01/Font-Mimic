@@ -1,6 +1,6 @@
 import type { AssignmentMode } from "./types";
 
-const STORAGE_KEY = "hn-assignment-mode";
+const STORAGE_KEY = "font-mimic-assignment-mode";
 
 export function readStoredAssignmentMode(): AssignmentMode | null {
   try {
